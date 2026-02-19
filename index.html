@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Postpartum Haemorrhage - HGAL Academy</title>
+    <!-- Google Fonts: Merriweather -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (via CDN for single file portability) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* Custom Theme Setup */
+        :root {
+            --bg-dark: #0f1115;
+            --bg-card: #181b21;
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8; /* Light Blue accent */
+            --vip-gold: #fbbf24;
+        }
+
+        body {
+            background: linear-gradient(to bottom, #0a0a0a, #1a1a1a);
+            color: var(--text-primary);
+            font-family: 'Merriweather', serif;
+            font-size: 26px; /* Requested size */
+            line-height: 1.8;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Scroll Progress Bar */
+        #progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+
+        #progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            width: 0%;
+            transition: width 0.1s ease-out;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+        }
+
+        /* Scroll Animation Classes */
+        .reveal-text {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-text.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        /* Message Bubble aesthetic tweak */
+        .message-block {
+            /* While requested 'continuous', subtle spacing helps readability */
+            margin-bottom: 2rem; 
+        }
+
+        /* VIP Button Animation */
+        .vip-btn {
+            background: linear-gradient(45deg, #f59e0b, #d97706);
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            display: inline-block;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 2px solid rgba(255,255,255,0.2);
+            font-family: sans-serif; /* Contrast font for button */
+            font-size: 1.2rem;
+        }
+
+        .vip-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.6);
+        }
+
+        .highlight {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 768px) {
+            body {
+                font-size: 20px; /* Slightly smaller on mobile but still big */
+                line-height: 1.6;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scroll Progress Bar -->
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <!-- Main Content Container -->
+    <div class="max-w-3xl mx-auto px-6 py-12 md:py-20 relative">
+
+        <!-- Logo Section -->
+        <div class="flex justify-center mb-16 reveal-text">
+            <!-- Constrained width via CSS but high res source -->
+            <img src="https://i.imgur.com/eP0BFrd.png" alt="HGAL Academy Logo" style="width: 100%; max-width: 400px; height: auto;">
+        </div>
+
+        <!-- Lecture Content Start -->
+        
+        <div class="message-block reveal-text">
+            👋 Welcome to this lecture! Right now, we shall dive into a very critical obstetric emergency known as <span class="highlight">Postpartum Haemorrhage</span>.
+        </div>
+
+        <div class="message-block reveal-text">
+            When we talk about Postpartum Haemorrhage, or PPH for short, we are dealing with one of the most common obstetric emergencies. 🚑 In fact, sadly, it is the third most common cause of death among women during childbirth. So, this is a topic we really need to understand deeply.
+        </div>
+
+        <div class="message-block reveal-text">
+            So, how do we define it? 🩸
+        </div>
+
+        <div class="message-block reveal-text">
+            Technically, it is considered <strong>minor</strong> if the blood loss is between 500 and 1000 mL. It becomes <strong>major</strong> if the loss is greater than 1000 mL.
+        </div>
+
+        <div class="message-block reveal-text">
+            Now, here is something interesting about that definition. In actual practice, blood losses between 500 and 1000 mL are relatively common! Many women can actually tolerate this amount quite well. 💪 Because of this, some experts suggest that we should really trigger emergency protocols only when losses exceed 1000 mL.
+        </div>
+
+        <div class="message-block reveal-text">
+            ⚠️ <strong>However, be very careful here.</strong>
+        </div>
+
+        <div class="message-block reveal-text">
+            Estimating blood loss with our eyes is notoriously inaccurate. We often underestimate it. Therefore, if a woman shows evidence of cardiovascular compromise—like tachycardia (a fast heart rate)—or if there is continued bleeding, <strong>protocols should be instituted immediately</strong>, even if the estimated loss looks like less than 1000 mL. Better safe than sorry!
+        </div>
+
+        <div class="message-block reveal-text">
+            The good news? Like many other obstetric emergencies, PPH can often be predicted. If we spot significant risk factors early, we can take preventative measures. 🛡️
+        </div>
+
+        <div class="message-block reveal-text">
+            Let’s briefly look at the <strong>Incidence</strong>. How often does this happen? 🤔
+        </div>
+
+        <div class="message-block reveal-text">
+            It occurs in approximately <strong>5% of all deliveries</strong>. Breaking that down further, it happens in about 4% of vaginal deliveries and slightly more often, about 6–8%, after caesarean section deliveries.
+        </div>
+
+        <div class="message-block reveal-text">
+            Okay, let’s now move on to the <strong>Types of Postpartum Haemorrhage</strong>. We categorize them based on <em>when</em> the bleeding happens. ⏳
+        </div>
+
+        <div class="message-block reveal-text">
+            First, we have <span class="highlight">Primary Postpartum Haemorrhage</span>.
+        </div>
+
+        <div class="message-block reveal-text">
+            This is haemorrhage occurring during the third stage of labour (when the placenta is delivered) and a loss of 500 mL of blood from the genital tract <strong>within the first 24 hours</strong> of delivery.
+        </div>
+
+        <div class="message-block reveal-text">
+            Second, we have <span class="highlight">Secondary Postpartum Haemorrhage</span>.
+        </div>
+
+        <div class="message-block reveal-text">
+            This is defined as a loss of 500 mL of blood occurring from the genital tract <strong>between 24 hours and 12 weeks</strong> post-delivery. Basically, the bleeding happens later than you’d expect.
+        </div>
+
+        <div class="message-block reveal-text">
+            Let’s now dive into the <span class="highlight">Causes of Primary Postpartum Haemorrhage</span>. Why does it happen? 🧐
+        </div>
+
+        <div class="message-block reveal-text">
+            The most common and potentially dangerous cause is something called <strong>Uterine Atony</strong>.
+        </div>
+
+        <div class="message-block reveal-text">
+            Imagine the uterus is a muscle. After the baby is out, it needs to squeeze down tight to close off the blood vessels where the placenta was attached. In Uterine Atony, the uterus—although empty—fails to contract. It’s "lazy" or "boggy," and so it fails to control bleeding from the placental site.
+        </div>
+
+        <div class="message-block reveal-text">
+            What makes a uterus likely to do this? Here are the <strong>Predisposing Causes</strong>:
+        </div>
+
+        <div class="message-block reveal-text">
+            🎈 <strong>Excessive uterine distension:</strong> If the uterus was stretched too much—like with twins, polyhydramnios (too much amniotic fluid), or a very large baby—it struggles to shrink back down.
+        </div>
+
+        <div class="message-block reveal-text">
+            👵 <strong>Multiparity:</strong> If a woman has had many babies, there may be fibrosis in the uterine muscle, making it less efficient at contracting.
+        </div>
+
+        <div class="message-block reveal-text">
+            🕓 <strong>Prolonged labour:</strong> This leads to uterine inertia—the muscle is just exhausted.
+        </div>
+
+        <div class="message-block reveal-text">
+            💉 <strong>Labour augmented with Syntocinon:</strong> Sometimes artificial stimulation affects how the uterus reacts afterwards.
+        </div>
+
+        <div class="message-block reveal-text">
+            💤 <strong>General anaesthesia:</strong> This can relax the uterine muscle too much.
+        </div>
+
+        <div class="message-block reveal-text">
+            There are other causes besides just a lazy uterus:
+        </div>
+
+        <div class="message-block reveal-text">
+            <strong>Placenta Praevia:</strong> Here, the placenta is in the lower segment of the uterus. This lower segment doesn't contract as strongly as the upper part, so it doesn't stop bleeding well.
+        </div>
+
+        <div class="message-block reveal-text">
+            <strong>Placental Abruption:</strong> This can cause a condition called a "Couvelaire uterus," which may not contract. Also, abruption can lead to a coagulation defect where fibrin degradation products (FDPs) actually discourage uterine contraction. It’s a double whammy! 😣
+        </div>
+
+        <div class="message-block reveal-text">
+            Next, we’ll look at <span class="highlight">Secondary Postpartum Haemorrhage</span>. Remember, this is abnormal bleeding from 24 hours after delivery until the end of the puerperium (6 weeks).
+        </div>
+
+        <div class="message-block reveal-text">
+            What causes this delayed bleeding?
+        </div>
+
+        <div class="message-block reveal-text">
+            1️⃣ <strong>Retained placental tissue:</strong> Bits of the placenta left behind. This inevitably leads to infection.
+        </div>
+
+        <div class="message-block reveal-text">
+            2️⃣ <strong>Intra-uterine infection:</strong> With or without retained products.
+        </div>
+
+        <div class="message-block reveal-text">
+            3️⃣ <strong>Slow involution:</strong> The uterus shrinks back too slowly, or there is inadequate drainage of the lochia (discharge), leading to fresh bleeding later than expected.
+        </div>
+
+        <div class="message-block reveal-text">
+            At this point, it’s important to consider the <span class="highlight">Consequences of Postpartum Haemorrhage</span>. Why is it so scary? 😨
+        </div>
+
+        <div class="message-block reveal-text">
+            🔴 Bleeding may be very rapid, causing circulatory collapse. This leads to shock and death.
+        </div>
+
+        <div class="message-block reveal-text">
+            🔴 It can lead to Puerperal anaemia and long-term morbidity (illness).
+        </div>
+
+        <div class="message-block reveal-text">
+            🔴 Very rarely, it can damage the blood supply to the pituitary gland in the brain. This leads to pituitary necrosis, known as <strong>Sheehan’s syndrome</strong>.
+        </div>
+
+        <div class="message-block reveal-text">
+            🔴 Fear of further pregnancies. Haemorrhage is a terrifying experience for the mother.
+        </div>
+
+        <div class="message-block reveal-text">
+            Okay, let's talk about solutions. Let's move on to the <span class="highlight">Management of Postpartum Haemorrhage</span>. 🏥
+        </div>
+
+        <div class="message-block reveal-text">
+            First, <strong>Measurement of blood loss</strong>. As I mentioned earlier, blood spilt on bed linen and dressings is often ignored! Usually, only blood actually collected in a bowl is measured. This means the estimated loss is almost invariably lower than the actual loss. The mother’s physiological response will depend heavily on her haemoglobin level.
+        </div>
+
+        <div class="message-block reveal-text">
+            We use <strong>Oxytocic drugs</strong> to help the uterus contract. Two main ones are used:
+        </div>
+
+        <div class="message-block reveal-text">
+            💊 <strong>Ergometrine (0.5 mg):</strong> This produces tonic (sustained) contractions and is also a vasoconstrictor (tightens blood vessels). Because it tightens vessels, it may raise blood pressure, so be careful giving it intravenously. Its effect on the uterus lasts 2–3 hours.
+        </div>
+
+        <div class="message-block reveal-text">
+            💊 <strong>Oxytocin (5 units):</strong> Synthetic oxytocin produces rhythmic contractions. It is virtually free from systemic side effects in therapeutic doses, but its action is shorter, lasting 20–30 minutes.
+        </div>
+
+        <div class="message-block reveal-text">
+            <em>Syntometrine</em> is a brand name that combines both of these! In an emergency, either can be given IV for almost immediate effect.
+        </div>
+
+        <div class="message-block reveal-text">
+            Here is the general <strong>Plan of Treatment</strong>. The aim is simple: Stop the patient bleeding! 🛑
+        </div>
+
+        <div class="message-block reveal-text">
+            1. Give an oxytocic intravenously (as we just discussed).
+        </div>
+
+        <div class="message-block reveal-text">
+            2. <strong>Rub up a contraction!</strong> Massage the uterus to stimulate it. If the placenta is undelivered, attempt removal by cord traction.
+        </div>
+
+        <div class="message-block reveal-text">
+            3. Do a rapid assessment of the mother’s condition. Set up an IV line and send blood for cross-match immediately.
+        </div>
+
+        <div class="message-block reveal-text">
+            4. <strong>Treat the cause.</strong>
+        </div>
+
+        <div class="message-block reveal-text">
+            If the placenta has been delivered, check it for completeness. Is a piece missing? If in doubt, exploration of the uterus must be carried out.
+        </div>
+
+        <div class="message-block reveal-text">
+            If the uterus appears well-contracted (hard) but bleeding continues, suspect damage to the cervix or vagina (tears). Proper assessment requires exploration under anaesthesia.
+        </div>
+
+        <div class="message-block reveal-text">
+            If you have excluded tears and retained placenta, then <strong>Uterine Atony</strong> is the diagnosis.
+        </div>
+
+        <div class="message-block reveal-text">
+            Let’s zoom in on the <span class="highlight">Treatment of Uterine Atony</span> specifically. 📉
+        </div>
+
+        <div class="message-block reveal-text">
+            <strong>Administer Prostaglandins:</strong> If the uterus fails to contract despite the measures above, use the prostaglandin carboprost (Hemabate). It is given by intramuscular injection (250 micrograms) and can be repeated.
+        </div>
+
+        <div class="message-block reveal-text">
+            <strong>Bimanual Compression:</strong> Once you've ruled out trauma or retained placenta, compress the uterus between your hands. One hand goes inside (anterior fornix) and the other on the abdomen. Squeeze to control bleeding and stimulate contraction. ✊
+        </div>
+
+        <div class="message-block reveal-text">
+            <strong>Uterine Packing:</strong> Occasionally, we might need to pack the uterus firmly with gauze. This usually stays in for at least 12 hours.
+        </div>
+
+        <div class="message-block reveal-text">
+            If contraction is still not obtained, a <strong>Hysterectomy</strong> (removing the uterus) must be carried out. By this time, the patient is likely in serious condition. The decision to operate is difficult, but it must not be made too late.
+        </div>
+
+        <div class="message-block reveal-text">
+            <em>Note:</em> In persistent bleeding, always check if there is a clotting defect!
+        </div>
+
+        <div class="message-block reveal-text">
+            Next, let's look at the <span class="highlight">Management of Secondary Postpartum Haemorrhage</span>.
+        </div>
+
+        <div class="message-block reveal-text">
+            For this delayed bleeding, we do the following:
+        </div>
+
+        <div class="message-block reveal-text">
+            📡 Ultrasound scan to detect retained products.
+        </div>
+
+        <div class="message-block reveal-text">
+            💊 Antibiotics (broad-spectrum + anti-anaerobe, e.g., metronidazole) to fight infection.
+        </div>
+
+        <div class="message-block reveal-text">
+            🏥 Evacuation of the uterus if products of conception are seen.
+        </div>
+
+        <div class="message-block reveal-text">
+            <em>Warning:</em> This can be a treacherous condition! Bleeding sometimes persists even after evacuation. Occasionally, packing or even hysterectomy is required.
+        </div>
+
+        <div class="message-block reveal-text">
+            Now, let's bring it all together with a comprehensive <span class="highlight">Summary of Management of Postpartum Haemorrhage</span>. Think of this as your checklist. ✅
+        </div>
+
+        <div class="message-block reveal-text">
+            <strong>General Measures:</strong><br>
+            • Evaluate excessive bleeding immediately.<br>
+            • Assess overall patient status.<br>
+            • Notify other members of the obstetrics team (Obtain help!). 📢<br>
+            • Review clinical course for probable cause: Was it hard to remove the placenta? Were forceps used? Are there other risk factors?<br>
+            • Have the operating room and personnel on standby.
+        </div>
+
+        <div class="message-block reveal-text">
+            <strong>Monitor and Maintain Circulation:</strong><br>
+            • Establish IV access: 2 large-bore cannulas.<br>
+            • Type and cross-match blood.<br>
+            • Begin or increase crystalloid infusion (fluids).<br>
+            • Assess for clotting or check coagulation profile.
+        </div>
+
+        <div class="message-block reveal-text">
+            <strong>Evaluation (Perform in Rapid Succession):</strong><br>
+            • Assess hemodynamic status (BP, Pulse).<br>
+            • Bimanual examination: assess for atony.<br>
+            • Palpate for retained placental fragments or uterine rupture.<br>
+            • Inspect perineum, vulva, vagina, and cervix for lacerations, hematomas, or inversions.<br>
+            • Recruit assistance for exposure. You or an assistant may need to re-inspect the placenta.<br>
+            • Assess clotting.
+        </div>
+
+        <div class="message-block reveal-text">
+            Here are your <strong>Targeted Interventions</strong> depending on the cause:
+        </div>
+
+        <div class="message-block reveal-text">
+            <span class="highlight">If Atony:</span><br>
+            • Immediate bimanual massage.<br>
+            • Administer uterotonics (with precautions):<br>
+            &nbsp;&nbsp;- Oxytocin IV (10–40 units/1 L saline, continuous).<br>
+            &nbsp;&nbsp;- Methylergonovine IM (0.2 mg; repeat in 2–4 hrs).<br>
+            &nbsp;&nbsp;- 15-methyl PGF 2 α IM (0.25 mg every 15-90 mins, up to 8 doses).<br>
+            &nbsp;&nbsp;- Dinoprostone Suppository (vaginal/rectal 20mg).<br>
+            &nbsp;&nbsp;- Misoprostol (800–1000 µg rectally).<br>
+            • Intrauterine tamponade (Bakri balloon, packing).<br>
+            • Operative measures: Compression sutures, arterial ligation/embolization, or Hysterectomy.
+        </div>
+
+        <div class="message-block reveal-text">
+            <span class="highlight">If Retained Placenta:</span><br>
+            • Manual removal; manage atony as above.<br>
+            • Ultrasound guidance to assure complete removal.<br>
+            • Suction curettage (ideally with ultrasound in the OR).<br>
+            • Maintain suspicion for placenta accreta (which needs more intervention).
+        </div>
+
+        <div class="message-block reveal-text">
+            <span class="highlight">If Genital Tract Lacerations/Hematomas:</span><br>
+            • Repair lacerations immediately.<br>
+            • Exposure is critical—get assistance and move to the OR.<br>
+            • No blindly placed sutures!<br>
+            • Packing may be necessary.<br>
+            • Observe stable, asymptomatic hematomas.
+        </div>
+
+        <div class="message-block reveal-text">
+            <span class="highlight">If Coagulopathy:</span><br>
+            • Appropriate factor replacement.<br>
+            • Identify underlying cause (Haemorrhage, infection, amniotic fluid embolism, etc.).
+        </div>
+
+        <div class="message-block reveal-text">
+            Finally, let’s talk about <span class="highlight">Precautionary Measures to Prevent or Minimize PPH</span>. Prevention is better than cure! 🛡️
+        </div>
+
+        <div class="message-block reveal-text">
+            <strong>Before Delivery:</strong><br>
+            Get a baseline haematocrit. Type and screen blood (cross-match for high risk). Secure IV access. Get baseline coagulation studies if indicated. Identify those risk factors!
+        </div>
+
+        <div class="message-block reveal-text">
+            <strong>In the Delivery Room:</strong><br>
+            Avoid excessive traction on the umbilical cord. Use forceps and vacuum judiciously. Inspect the placenta carefully for complete removal. Perform digital exploration of the uterus if indicated. Practice <strong>Active Management of the Third Stage</strong>. Visualize the cervix and vagina to check for tears. Remove all clots before moving the patient.
+        </div>
+
+        <div class="message-block reveal-text">
+            <strong>In the Recovery Area:</strong><br>
+            Closely observe the patient for excessive bleeding. Continue uterotonic agents. Frequently palpate the uterus with massage to keep it firm. Determine vital signs frequently.
+        </div>
+
+        <!-- VIP Section Continuous with text -->
+        <div class="message-block reveal-text mt-12 mb-0">
+             That brings us to the end of this lecture on Postpartum Haemorrhage. I hope you found it insightful!
+             <br><br>
+             🌟 <strong>Join our VIP if you're yet to!</strong>
+             <br>
+             Get access to more study materials and other bonuses (worth #115,000). For more details click below:
+             <br><br>
+             👇
+             <br><br>
+             <div style="text-align: left;">
+                 <a href="https://tinyurl.com/2dbtvx2b" target="_blank" class="vip-btn">
+                     Click Here
+                 </a>
+             </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Scroll Progress Bar Logic
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+
+        // Text Reveal Animation Logic
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // Optional: Stop observing once revealed
+                    // observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        const revealElements = document.querySelectorAll('.reveal-text');
+        revealElements.forEach(el => observer.observe(el));
+    </script>
+</body>
+  </html>
